@@ -37,7 +37,7 @@ Base = declarative_base()
 
 
 # ── Models ─────────────────────────────────────────────────────
-ALL_APPS = ["alocacao", "planning", "consultor", "apontamento"]
+ALL_APPS = ["alocacao", "planning", "consultor"]
 
 class UserModel(Base):
     __tablename__ = "users"
