@@ -35,7 +35,6 @@ services:
   - type: web
     name: alocacao-front
     runtime: static
-    plan: free
     rootDir: frontend
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
