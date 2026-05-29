@@ -30,8 +30,18 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login")
 
 
 # ── Database ───────────────────────────────────────────────────
-DATABASE_URL = "sqlite:///./planning.db"
-engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
+# Em produção (Render): DATABASE_URL vem do env (Postgres do Neon).
+# Em dev: cai no fallback SQLite local (planning.db).
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./planning.db")
+# O Neon costuma fornecer URL começando com "postgres://"; SQLAlchemy 2.x
+# exige "postgresql://" — convertemos automaticamente.
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+
+if DATABASE_URL.startswith("sqlite"):
+    engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
+else:
+    engine = create_engine(DATABASE_URL, pool_pre_ping=True)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
 

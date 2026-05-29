@@ -5,27 +5,34 @@ Layout: split left panel (tree) + right panel (gantt bars)
 import dash
 from dash import dcc, html, Input, Output, State, ctx, ALL, no_update
 import pandas as pd
-import base64, io, sqlite3, os
+import base64, io, os
 from datetime import datetime
 from flask import request as flask_request
+from sqlalchemy import create_engine, text as _sql_text
 
 # ── DB helpers ────────────────────────────────────────────────
-_DB_PATH = os.path.join(os.path.dirname(__file__), 'planning.db')
+# Em produção (Render) usa DATABASE_URL (Postgres do Neon) — o MESMO banco
+# usado pelo backend FastAPI. Em dev cai no SQLite local.
+_DEFAULT_DB = 'sqlite:///' + os.path.join(os.path.dirname(__file__), 'planning.db')
+_DB_URL = os.getenv('DATABASE_URL', _DEFAULT_DB)
+if _DB_URL.startswith('postgres://'):
+    _DB_URL = _DB_URL.replace('postgres://', 'postgresql://', 1)
 
-def _db_conn():
-    return sqlite3.connect(_DB_PATH)
+if _DB_URL.startswith('sqlite'):
+    _engine = create_engine(_DB_URL, connect_args={"check_same_thread": False})
+else:
+    _engine = create_engine(_DB_URL, pool_pre_ping=True)
 
 def load_from_db() -> str | None:
     """Read tasks table and return Gantt-compatible JSON, or None if empty."""
     try:
-        conn = _db_conn()
-        df = pd.read_sql_query(
-            "SELECT consultant,client,project,task_name,module,"
-            "start_date,end_date,start_date_proj,end_date_proj,"
-            "hours_planned,hours_released,hours_logged FROM tasks",
-            conn,
-        )
-        conn.close()
+        with _engine.connect() as conn:
+            df = pd.read_sql_query(
+                "SELECT consultant,client,project,task_name,module,"
+                "start_date,end_date,start_date_proj,end_date_proj,"
+                "hours_planned,hours_released,hours_logged FROM tasks",
+                conn,
+            )
         if df.empty:
             return None
         df = df.rename(columns={
@@ -55,43 +62,59 @@ def load_from_db() -> str | None:
 
 
 def save_to_db(df: pd.DataFrame):
-    """Persist the Gantt DataFrame to tasks table (full replace)."""
+    """Persist the Gantt DataFrame to tasks table (full replace).
+    Funciona em SQLite e Postgres via SQLAlchemy."""
+    def _d(val):
+        try:
+            ts = pd.Timestamp(val)
+            return ts.strftime('%Y-%m-%d') if not pd.isna(ts) else None
+        except Exception:
+            return None
+
+    upsert_sql = _sql_text("""
+        INSERT INTO tasks
+            (id, consultant, client, project, task_name, module,
+             start_date, end_date, start_date_proj, end_date_proj,
+             hours_planned, hours_released, hours_logged)
+        VALUES
+            (:id, :consultant, :client, :project, :task_name, :module,
+             :start_date, :end_date, :start_date_proj, :end_date_proj,
+             :hours_planned, :hours_released, :hours_logged)
+        ON CONFLICT (id) DO UPDATE SET
+            consultant      = EXCLUDED.consultant,
+            client          = EXCLUDED.client,
+            project         = EXCLUDED.project,
+            task_name       = EXCLUDED.task_name,
+            module          = EXCLUDED.module,
+            start_date      = EXCLUDED.start_date,
+            end_date        = EXCLUDED.end_date,
+            start_date_proj = EXCLUDED.start_date_proj,
+            end_date_proj   = EXCLUDED.end_date_proj,
+            hours_planned   = EXCLUDED.hours_planned,
+            hours_released  = EXCLUDED.hours_released,
+            hours_logged    = EXCLUDED.hours_logged
+    """)
+
     try:
-        conn = _db_conn()
-        cur = conn.cursor()
-        cur.execute('DELETE FROM tasks')
-        for _, row in df.iterrows():
-            task_id = f"{row.get('CONSULTOR','')}|{row.get('CLIENTE','')}|{row.get('PROJETO','')}|{row.get('ETAPA','')}"
-            def _d(val):
-                try:
-                    ts = pd.Timestamp(val)
-                    return ts.strftime('%Y-%m-%d') if not pd.isna(ts) else None
-                except Exception:
-                    return None
-            cur.execute(
-                'INSERT OR REPLACE INTO tasks '
-                '(id,consultant,client,project,task_name,module,'
-                'start_date,end_date,start_date_proj,end_date_proj,'
-                'hours_planned,hours_released,hours_logged) '
-                'VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',
-                (
-                    task_id,
-                    str(row.get('CONSULTOR','')),
-                    str(row.get('CLIENTE','')),
-                    str(row.get('PROJETO','')),
-                    str(row.get('ETAPA','')),
-                    str(row.get('MODULO','')) if row.get('MODULO') else None,
-                    _d(row.get('DATA_INI_ETAPA')),
-                    _d(row.get('DATA_FIM_ETAPA')),
-                    _d(row.get('DATA_INI_PROJ')),
-                    _d(row.get('DATA_FIM_PROJ')),
-                    float(row.get('HORAS_PLAN') or 0),
-                    float(row.get('HORAS_LIB') or 0),
-                    float(row.get('HORAS_APON') or 0),
-                )
-            )
-        conn.commit()
-        conn.close()
+        with _engine.begin() as conn:
+            conn.execute(_sql_text('DELETE FROM tasks'))
+            for _, row in df.iterrows():
+                task_id = f"{row.get('CONSULTOR','')}|{row.get('CLIENTE','')}|{row.get('PROJETO','')}|{row.get('ETAPA','')}"
+                conn.execute(upsert_sql, {
+                    'id':              task_id,
+                    'consultant':      str(row.get('CONSULTOR','')),
+                    'client':          str(row.get('CLIENTE','')),
+                    'project':         str(row.get('PROJETO','')),
+                    'task_name':       str(row.get('ETAPA','')),
+                    'module':          str(row.get('MODULO','')) if row.get('MODULO') else None,
+                    'start_date':      _d(row.get('DATA_INI_ETAPA')),
+                    'end_date':        _d(row.get('DATA_FIM_ETAPA')),
+                    'start_date_proj': _d(row.get('DATA_INI_PROJ')),
+                    'end_date_proj':   _d(row.get('DATA_FIM_PROJ')),
+                    'hours_planned':   float(row.get('HORAS_PLAN') or 0),
+                    'hours_released':  float(row.get('HORAS_LIB') or 0),
+                    'hours_logged':    float(row.get('HORAS_APON') or 0),
+                })
         print(f'[DB] Saved {len(df)} tasks to DB.')
     except Exception as ex:
         print(f'[DB] save_to_db error: {ex}')
