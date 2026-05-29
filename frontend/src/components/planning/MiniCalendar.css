@@ -1,0 +1,133 @@
+.mini-cal {
+  background: #1c1d28;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.08);
+  padding: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  flex-shrink: 0;
+}
+
+.mini-cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.mini-cal-nav {
+  background: rgba(255,255,255,.07);
+  border: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  font-size: 16px;
+  color: rgba(255,255,255,.6);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .12s;
+}
+.mini-cal-nav:hover { background: rgba(255,255,255,.12); color: white; }
+
+.mini-cal-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255,255,255,.85);
+}
+
+/* ── Column header ────────────────────── */
+.mini-cal-col-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  margin-bottom: 4px;
+}
+
+.mini-cal-col-sem {
+  font-size: 8px;
+  font-weight: 700;
+  color: rgba(255,255,255,.2);
+  width: 26px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.mini-cal-col-bar {
+  font-size: 8px;
+  font-weight: 600;
+  color: rgba(255,255,255,.2);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* ── Week rows ────────────────────────── */
+.mini-cal-weeks {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mini-cal-week-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 5px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background .1s;
+}
+
+.mini-cal-week-row:hover {
+  background: rgba(255,255,255,.05);
+}
+
+.mini-cal-week-row.selected {
+  background: rgba(26,107,255,.15);
+  outline: 1px solid rgba(26,107,255,.35);
+  outline-offset: -1px;
+}
+
+.mini-cal-week-num {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255,255,255,.3);
+  width: 26px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+/* ── Capacity bar ─────────────────────── */
+.mini-cal-bar-wrap {
+  flex: 1;
+  height: 16px;
+  background: rgba(255,255,255,.06);
+  border-radius: 5px;
+  position: relative;
+  overflow: hidden;
+}
+
+.mini-cal-bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 5px;
+  transition: width .25s ease;
+}
+
+.mini-cal-bar-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 700;
+  color: rgba(255,255,255,.75);
+  text-shadow: 0 1px 3px rgba(0,0,0,.7);
+  pointer-events: none;
+  white-space: nowrap;
+}

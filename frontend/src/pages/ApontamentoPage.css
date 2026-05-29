@@ -1,0 +1,509 @@
+/* ── Page ───────────────────────────────────────────────────────────────── */
+.apo-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: #f8f9fc;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.apo-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  background: #fff;
+  border-bottom: 1px solid #eef0f5;
+  flex-shrink: 0;
+}
+
+.apo-header-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.apo-date-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+}
+
+.apo-date-nav-btn {
+  width: 28px; height: 28px;
+  border: 1px solid #e5e7eb; border-radius: 6px;
+  background: #fff; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: #6b7280; transition: background 0.15s, border-color 0.15s;
+}
+.apo-date-nav-btn:hover { background: #f3f4f6; border-color: #d1d5db; }
+
+.apo-date-label {
+  padding: 0 14px;
+  font-size: 14px; font-weight: 600; color: #111827;
+  min-width: 220px; text-align: center;
+}
+
+.apo-header-actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+
+.apo-btn-today {
+  padding: 6px 14px; border: 1px solid #e5e7eb; border-radius: 7px;
+  background: #fff; font-size: 13px; font-weight: 500; color: #374151;
+  cursor: pointer; transition: background 0.15s;
+}
+.apo-btn-today:hover { background: #f3f4f6; }
+
+.apo-btn-new {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 16px; border: none; border-radius: 8px;
+  background: #1a6bff; color: #fff; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: background 0.15s;
+}
+.apo-btn-new:hover { background: #1557e0; }
+
+/* ── Summary ────────────────────────────────────────────────────────────── */
+.apo-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 14px 24px;
+  flex-shrink: 0;
+}
+
+.apo-summary-card {
+  background: #fff; border-radius: 12px; border: 1px solid #eef0f5;
+  padding: 12px 14px; display: flex; align-items: flex-start; gap: 10px;
+}
+
+.apo-summary-icon {
+  width: 38px; height: 38px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.apo-summary-icon-user   { background: #eff6ff; color: #1a6bff; }
+.apo-summary-icon-blue   { background: #eff6ff; color: #1a6bff; }
+.apo-summary-icon-purple { background: #f5f3ff; color: #7c3aed; }
+.apo-summary-icon-orange { background: #fff7ed; color: #f97316; }
+.apo-summary-icon-green  { background: #f0fdf4; color: #22c55e; }
+.apo-summary-icon-gray   { background: #f3f4f6; color: #9ca3af; }
+
+.apo-summary-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+
+.apo-summary-card-label {
+  font-size: 10px; color: #9ca3af; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.apo-summary-card-value { font-size: 19px; font-weight: 700; color: #111827; line-height: 1.2; }
+.apo-val-blue   { color: #1a6bff; }
+.apo-val-purple { color: #7c3aed; }
+.apo-summary-of { font-size: 12px; font-weight: 400; color: #9ca3af; margin-left: 3px; }
+.apo-summary-card-sub { font-size: 11px; color: #9ca3af; }
+
+.apo-progress-bar { width: 100%; height: 3px; background: #f3f4f6; border-radius: 2px; margin-top: 4px; overflow: hidden; }
+.apo-progress-fill { height: 100%; border-radius: 2px; transition: width 0.4s; }
+.apo-fill-blue { background: #1a6bff; }
+
+.apo-status-pending  { color: #9ca3af !important; }
+.apo-status-progress { color: #f97316 !important; }
+.apo-status-done     { color: #22c55e !important; }
+
+.apo-consultant-select {
+  border: none; background: transparent; font-size: 15px; font-weight: 700;
+  color: #111827; cursor: pointer; padding: 0; outline: none; max-width: 160px;
+}
+
+/* ── Week wrapper ───────────────────────────────────────────────────────── */
+.apo-week-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin: 0 24px 20px;
+  background: #fff;
+  border: 1px solid #eef0f5;
+  border-radius: 12px;
+}
+
+/* Day header row */
+.apo-week-header-row {
+  display: grid;
+  grid-template-columns: 64px repeat(5, 1fr);
+  border-bottom: 2px solid #eef0f5;
+  flex-shrink: 0;
+  background: #fff;
+  border-radius: 12px 12px 0 0;
+}
+
+.apo-week-corner {
+  border-right: 1px solid #f3f4f6;
+  background: #fff;
+}
+
+.apo-week-day-hdr {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 10px 4px; gap: 2px;
+  border-left: 1px solid #f3f4f6;
+  cursor: default;
+}
+
+.apo-today-hdr { background: #fafbff; }
+
+/* Day status colors (today + past days) */
+.apo-week-day-hdr.apo-day-red  { background: #fff5f5; border-bottom: 2px solid #fca5a5; }
+.apo-week-day-hdr.apo-day-green { background: #f0fdf4; border-bottom: 2px solid #86efac; }
+
+.apo-dhdr-abbr {
+  font-size: 11px; font-weight: 600; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.05em;
+}
+.apo-dhdr-num {
+  font-size: 13px; font-weight: 700; color: #374151;
+}
+.apo-today-num {
+  background: #1a6bff; color: #fff;
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+}
+/* today circle color variants */
+.apo-today-num.apo-today-red   { background: #ef4444; }
+.apo-today-num.apo-today-green { background: #22c55e; }
+
+.apo-dhdr-total {
+  font-size: 11px; color: #d1d5db; font-weight: 500;
+}
+.apo-dhdr-has     { color: #1a6bff; }
+.apo-dhdr-pending { color: #ef4444 !important; }
+
+/* Scrollable body */
+.apo-week-body {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 64px repeat(5, 1fr);
+  scrollbar-width: thin;
+  scrollbar-color: #e5e7eb transparent;
+}
+
+.apo-week-labels {
+  border-right: 1px solid #f3f4f6;
+  background: #fafbfc;
+  position: sticky;
+  left: 0;
+  z-index: 2;
+}
+
+.apo-week-label-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 8px 8px 0 0;
+  font-size: 11px;
+  color: #bbb;
+  font-weight: 500;
+  border-top: 1px solid #f3f4f6;
+}
+.apo-week-label-row:first-child { border-top: none; }
+
+/* Day columns */
+.apo-week-day-col {
+  position: relative;
+  border-left: 1px solid #f3f4f6;
+}
+.apo-today-col { background: #fafbff; }
+
+/* Hour slots (click targets + horizontal lines) */
+.apo-week-slot {
+  position: absolute;
+  left: 0; right: 0;
+  border-top: 1px solid #f3f4f6;
+  cursor: pointer;
+  transition: background 0.1s;
+  z-index: 1;
+}
+.apo-week-slot:hover { background: rgba(26, 107, 255, 0.04); }
+
+/* ── Week appointment cards ─────────────────────────────────────────────── */
+.apo-week-card {
+  position: absolute;
+  left: 4px; right: 4px;
+  border-radius: 7px;
+  padding: 5px 8px;
+  cursor: pointer;
+  z-index: 3;
+  overflow: hidden;
+  transition: filter 0.15s, transform 0.1s;
+  box-shadow: 0 1px 4px rgba(0,0,0,.15);
+}
+.apo-week-card:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+.apo-card-projeto  { background: #0f2147; color: #e8edf8; }
+.apo-card-chamado  { background: #0c3b3b; color: #d1f0f0; }
+.apo-card-melhoria { background: #2d1b69; color: #e4d9f8; }
+
+.apo-wcard-type {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 10px; font-weight: 600; opacity: 0.7;
+  text-transform: capitalize; margin-bottom: 2px;
+}
+.apo-wcard-title {
+  font-size: 11px; font-weight: 700;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  margin-bottom: 2px;
+}
+.apo-wcard-meta {
+  display: flex; align-items: center; gap: 3px;
+  font-size: 10px; opacity: 0.7;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.apo-wcard-time {
+  font-size: 10px; opacity: 0.65;
+  display: flex; align-items: center; gap: 4px;
+}
+.apo-wcard-dur {
+  margin-left: auto;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+/* ── Modal ──────────────────────────────────────────────────────────────── */
+.apo-modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.4);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000; backdrop-filter: blur(2px);
+}
+
+.apo-modal {
+  background: #fff; border-radius: 16px; width: 600px;
+  max-width: 95vw; max-height: 90vh; overflow-y: auto;
+  padding: 26px; box-shadow: 0 20px 60px rgba(0,0,0,.18);
+}
+
+.apo-modal-header {
+  display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px;
+}
+.apo-modal-title { font-size: 16px; font-weight: 700; color: #111827; margin: 0 0 3px; }
+.apo-modal-sub { font-size: 12px; color: #9ca3af; margin: 0; }
+
+.apo-modal-close {
+  width: 30px; height: 30px; border: 1px solid #e5e7eb; border-radius: 7px;
+  background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #6b7280;
+}
+.apo-modal-close:hover { background: #f3f4f6; }
+
+.apo-modal-del-btn {
+  width: 30px; height: 30px; border: 1px solid #fecaca; border-radius: 7px;
+  background: #fff5f5; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #ef4444;
+}
+.apo-modal-del-btn:hover { background: #fef2f2; }
+
+.apo-modal-types {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 18px;
+}
+.apo-type-btn {
+  border: 2px solid #e5e7eb; border-radius: 10px; background: #fff;
+  padding: 10px 12px; cursor: pointer; text-align: left; transition: border-color 0.15s, background 0.15s;
+}
+.apo-type-btn:hover { border-color: #93c5fd; background: #f8fbff; }
+.apo-type-btn-active { border-color: #1a6bff !important; background: #eff6ff !important; }
+.apo-type-btn-icon { display: block; margin-bottom: 5px; color: #1a6bff; }
+.apo-type-btn-label { display: block; font-size: 12px; font-weight: 600; color: #111827; margin-bottom: 1px; }
+.apo-type-btn-desc  { display: block; font-size: 10px; color: #9ca3af; }
+
+.apo-modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.apo-span-2 { grid-column: span 2; }
+.apo-form-group { display: flex; flex-direction: column; gap: 4px; }
+.apo-label { font-size: 12px; font-weight: 600; color: #374151; }
+.apo-req { color: #ef4444; }
+
+.apo-input, .apo-select, .apo-textarea {
+  border: 1.5px solid #e5e7eb; border-radius: 8px; padding: 8px 11px;
+  font-size: 13px; color: #111827; background: #fff; outline: none;
+  transition: border-color 0.15s; font-family: inherit; width: 100%; box-sizing: border-box;
+}
+.apo-input:focus, .apo-select:focus, .apo-textarea:focus { border-color: #1a6bff; }
+.apo-input:disabled, .apo-select:disabled { background: #f9fafb; color: #9ca3af; cursor: not-allowed; }
+.apo-textarea { resize: vertical; }
+
+.apo-modal-footer-row {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+  padding: 12px 0; border-top: 1px solid #f3f4f6; border-bottom: 1px solid #f3f4f6; margin-bottom: 14px;
+}
+.apo-checkbox-label {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 13px; font-weight: 500; color: #374151; cursor: pointer;
+}
+.apo-checkbox-label input { cursor: pointer; width: 14px; height: 14px; accent-color: #1a6bff; }
+
+.apo-hours-display { display: flex; align-items: center; }
+.apo-hours-block { display: flex; flex-direction: column; align-items: flex-end; padding: 0 14px; }
+.apo-hours-label { font-size: 10px; color: #9ca3af; font-weight: 500; }
+.apo-hours-value { font-size: 20px; font-weight: 700; color: #111827; letter-spacing: 0.02em; }
+.apo-represented { color: #7c3aed; }
+.apo-hours-unit { font-size: 10px; color: #d1d5db; }
+.apo-hours-sep { width: 1px; height: 42px; background: #e5e7eb; }
+
+.apo-modal-error {
+  background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px;
+  padding: 9px 13px; font-size: 12px; color: #dc2626; margin-bottom: 12px;
+}
+
+.apo-modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+.apo-btn-cancel {
+  padding: 8px 18px; border: 1px solid #e5e7eb; border-radius: 8px;
+  background: #fff; font-size: 13px; font-weight: 500; color: #374151; cursor: pointer;
+}
+.apo-btn-cancel:hover { background: #f3f4f6; }
+
+.apo-btn-save {
+  padding: 8px 20px; border: none; border-radius: 8px;
+  background: #1a6bff; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 0.15s;
+}
+.apo-btn-save:hover    { background: #1557e0; }
+.apo-btn-save:disabled { background: #93c5fd; cursor: not-allowed; }
+
+.apo-btn-danger {
+  padding: 8px 18px; border: none; border-radius: 8px;
+  background: #ef4444; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.apo-btn-danger:hover { background: #dc2626; }
+
+.apo-confirm-inline {
+  padding: 16px 0;
+  text-align: center;
+}
+.apo-confirm-inline p { font-size: 15px; color: #374151; margin: 0 0 16px; font-weight: 500; }
+.apo-confirm-actions { display: flex; justify-content: center; gap: 10px; }
+
+/* ── Day Reminder Popup ─────────────────────────────────────────────────── */
+.apo-reminder-overlay {
+  position: fixed; inset: 0; z-index: 9998;
+}
+
+.apo-reminder-popup {
+  position: fixed;
+  z-index: 9999;
+  width: min(52vw, 860px);
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 24px 80px rgba(0,0,0,.22), 0 4px 16px rgba(0,0,0,.1);
+  padding: 28px 32px 24px;
+  animation: apo-reminder-in 0.2s cubic-bezier(.16,1,.3,1);
+}
+
+@keyframes apo-reminder-in {
+  from { opacity: 0; transform: translateY(-100%) scale(0.94); }
+  to   { opacity: 1; transform: translateY(-100%) scale(1); }
+}
+
+/* header */
+.apo-reminder-head {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 20px;
+}
+
+.apo-reminder-bell {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: #fffbeb; color: #f59e0b;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  border: 1px solid #fde68a;
+}
+
+.apo-reminder-bell svg { width: 26px; height: 26px; }
+
+.apo-reminder-titles {
+  display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0;
+}
+
+.apo-reminder-day-label {
+  font-size: 13px; font-weight: 700; color: #6b7280; text-transform: capitalize;
+}
+
+.apo-reminder-msg {
+  font-size: 18px; font-weight: 700; color: #111827; line-height: 1.35;
+}
+
+.apo-reminder-close {
+  width: 34px; height: 34px; flex-shrink: 0;
+  border: 1px solid #e5e7eb; border-radius: 8px;
+  background: #fff; cursor: pointer; color: #9ca3af;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.12s;
+}
+.apo-reminder-close svg { width: 16px; height: 16px; }
+.apo-reminder-close:hover { background: #f3f4f6; color: #374151; }
+
+/* progress bar */
+.apo-reminder-bar-wrap {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 20px;
+}
+.apo-reminder-bar-track {
+  flex: 1; height: 10px; background: #f3f4f6; border-radius: 6px; overflow: hidden;
+}
+.apo-reminder-bar-fill {
+  height: 100%; border-radius: 6px; transition: width 0.4s;
+}
+.apo-rbar-blue  { background: #1a6bff; }
+.apo-rbar-green { background: #22c55e; }
+
+.apo-reminder-pct {
+  font-size: 15px; font-weight: 700; color: #374151; min-width: 42px; text-align: right;
+}
+
+/* stats */
+.apo-reminder-stats {
+  display: flex; align-items: stretch; background: #f9fafb;
+  border-radius: 14px; border: 1px solid #f3f4f6; padding: 16px 12px;
+  gap: 0;
+}
+
+.apo-reminder-stat {
+  display: flex; align-items: center; gap: 14px; flex: 1; padding: 0 16px;
+}
+
+.apo-rs-divider {
+  width: 1px; background: #e5e7eb; margin: 0 4px; flex-shrink: 0;
+}
+
+.apo-rs-icon {
+  width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.apo-rs-icon svg { width: 17px; height: 17px; }
+.apo-rs-done  { background: #f0fdf4; color: #22c55e; }
+.apo-rs-warn  { background: #fff7ed; color: #f97316; }
+.apo-rs-empty { background: #f3f4f6; color: #9ca3af; }
+.apo-rs-prog  { background: #eff6ff; color: #1a6bff; }
+
+.apo-rs-info {
+  display: flex; flex-direction: column; gap: 3px; min-width: 0;
+}
+.apo-rs-label {
+  font-size: 11px; font-weight: 600; color: #9ca3af;
+  text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap;
+}
+.apo-rs-val {
+  font-size: 22px; font-weight: 700; color: #374151; letter-spacing: 0.01em;
+}
+.apo-rsv-done  { color: #22c55e; }
+.apo-rsv-warn  { color: #f97316; }
+.apo-rsv-empty { color: #9ca3af; }
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 1000px) {
+  .apo-summary { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 700px) {
+  .apo-header { flex-wrap: wrap; gap: 10px; }
+  .apo-summary { grid-template-columns: 1fr 1fr; }
+  .apo-week-wrapper { margin: 0 10px 16px; }
+  .apo-modal { padding: 18px; }
+  .apo-modal-grid { grid-template-columns: 1fr; }
+  .apo-span-2 { grid-column: span 1; }
+  .apo-modal-types { grid-template-columns: 1fr; }
+  .apo-modal-footer-row { flex-direction: column; }
+}

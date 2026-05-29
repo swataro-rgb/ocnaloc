@@ -1,0 +1,283 @@
+/* ── Overlay ─────────────────────────────────────────────── */
+.sc-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+  backdrop-filter: blur(3px);
+}
+
+/* ── Box ─────────────────────────────────────────────────── */
+.sc-box {
+  background: #1c1d28;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 14px;
+  width: 420px;
+  max-width: 95vw;
+  box-shadow: 0 20px 60px rgba(0,0,0,.6);
+  overflow: hidden;
+}
+.sc-box--open {
+  width: 560px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+.sc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  background: rgba(255,255,255,.03);
+  flex-shrink: 0;
+}
+.sc-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+}
+.sc-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: rgba(255,255,255,.35);
+  line-height: 1;
+  padding: 0 4px;
+  cursor: pointer;
+}
+.sc-close:hover { color: rgba(255,255,255,.8); }
+.sc-close:disabled { opacity: 0.3; cursor: default; }
+
+/* ── Body ────────────────────────────────────────────────── */
+.sc-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sc-body--list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 16px;
+  gap: 0;
+}
+
+/* ── Scope badge (Save modal) ────────────────────────────── */
+.sc-scope {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12px;
+}
+.sc-scope-label { color: rgba(255,255,255,.4); font-weight: 500; }
+.sc-scope-value { color: #93c5fd; font-weight: 600; flex: 1; }
+.sc-scope-count { color: rgba(255,255,255,.3); font-size: 11px; }
+
+/* ── Input field ─────────────────────────────────────────── */
+.sc-field { display: flex; flex-direction: column; gap: 6px; }
+.sc-label { font-size: 11px; font-weight: 600; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: 0.5px; }
+.sc-input {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: white;
+  font-family: inherit;
+  outline: none;
+  transition: border-color .15s;
+}
+.sc-input:focus { border-color: rgba(99,102,241,.6); }
+.sc-input::placeholder { color: rgba(255,255,255,.2); }
+.sc-input:disabled { opacity: 0.5; }
+.sc-error { font-size: 11px; color: #f87171; margin-top: 2px; }
+
+/* ── Footer ──────────────────────────────────────────────── */
+.sc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px;
+  border-top: 1px solid rgba(255,255,255,.07);
+  background: rgba(255,255,255,.02);
+  flex-shrink: 0;
+}
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.sc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all .12s;
+  white-space: nowrap;
+}
+.sc-btn:disabled { opacity: 0.4; cursor: default; }
+
+.sc-btn--cancel {
+  background: rgba(255,255,255,.06);
+  border-color: rgba(255,255,255,.1);
+  color: rgba(255,255,255,.65);
+}
+.sc-btn--cancel:hover:not(:disabled) { background: rgba(255,255,255,.1); color: white; }
+
+.sc-btn--save {
+  background: #4f46e5;
+  border-color: #6366f1;
+  color: white;
+}
+.sc-btn--save:hover:not(:disabled) { background: #5b52f5; }
+
+.sc-btn--load {
+  background: rgba(34,197,94,.12);
+  border-color: rgba(34,197,94,.25);
+  color: #4ade80;
+  padding: 5px 14px;
+  font-size: 11px;
+}
+.sc-btn--load:hover:not(:disabled) { background: rgba(34,197,94,.2); }
+
+.sc-btn--del {
+  background: rgba(248,113,113,.08);
+  border-color: rgba(248,113,113,.2);
+  color: #f87171;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+.sc-btn--del:hover:not(:disabled) { background: rgba(248,113,113,.18); }
+
+.sc-btn--danger {
+  background: rgba(248,113,113,.15);
+  border-color: rgba(248,113,113,.3);
+  color: #f87171;
+}
+.sc-btn--danger:hover:not(:disabled) { background: rgba(248,113,113,.25); }
+
+/* ── Scenario list ───────────────────────────────────────── */
+.sc-list { display: flex; flex-direction: column; gap: 6px; }
+
+.sc-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 10px;
+  padding: 12px 14px;
+  transition: background .12s;
+}
+.sc-item:hover { background: rgba(255,255,255,.07); }
+.sc-item--loading { opacity: 0.7; }
+
+.sc-item-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.sc-item-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255,255,255,.9);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sc-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: rgba(255,255,255,.35);
+  flex-wrap: wrap;
+}
+.sc-item-consultant { color: #93c5fd; font-weight: 500; }
+.sc-item-dot { opacity: 0.4; }
+.sc-item-count { color: rgba(255,255,255,.45); }
+.sc-item-date { color: rgba(255,255,255,.3); }
+
+.sc-item-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+/* ── Empty state ─────────────────────────────────────────── */
+.sc-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 40px 20px;
+  color: rgba(255,255,255,.3);
+  font-size: 13px;
+  text-align: center;
+}
+.sc-empty-icon { font-size: 32px; opacity: 0.5; }
+.sc-empty-hint { font-size: 11px; color: rgba(255,255,255,.2); max-width: 260px; }
+
+/* ── Error banner ────────────────────────────────────────── */
+.sc-error-banner {
+  background: rgba(248,113,113,.1);
+  border: 1px solid rgba(248,113,113,.2);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #f87171;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+/* ── Confirm overlay (inside Open modal) ─────────────────── */
+.sc-confirm-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  z-index: 10;
+}
+.sc-confirm {
+  background: #22233a;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px;
+  padding: 20px;
+  width: 340px;
+  max-width: 90%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sc-confirm-msg {
+  font-size: 13px;
+  color: rgba(255,255,255,.8);
+  line-height: 1.5;
+  margin: 0;
+}
+.sc-confirm-msg strong { color: white; }
+.sc-confirm-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+/* ── Spinners ────────────────────────────────────────────── */
+@keyframes sc-spin { to { transform: rotate(360deg); } }
+.sc-spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255,255,255,.2);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: sc-spin .7s linear infinite;
+  flex-shrink: 0;
+}
+.sc-spinner--lg { width: 22px; height: 22px; border-width: 3px; }
+.sc-spinner--red { border-color: rgba(248,113,113,.2); border-top-color: #f87171; }

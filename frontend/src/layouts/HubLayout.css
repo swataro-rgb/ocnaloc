@@ -1,0 +1,231 @@
+/* ── Shell ─────────────────────────────────────── */
+.hub-shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: #0d0e14;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* ── Sidebar ───────────────────────────────────── */
+.hub-sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: #111218;
+  border-right: 1px solid rgba(255,255,255,.06);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── Logo ──────────────────────────────────────── */
+.hub-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 16px 16px;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  flex-shrink: 0;
+}
+
+.hub-logo-icon { flex-shrink: 0; }
+
+.hub-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  overflow: hidden;
+}
+
+.hub-logo-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.3px;
+}
+
+.hub-logo-sub {
+  font-size: 9px;
+  font-weight: 500;
+  color: rgba(255,255,255,.38);
+  margin-top: 3px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Nav ───────────────────────────────────────── */
+.hub-nav {
+  flex: 1;
+  padding: 14px 10px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.hub-nav-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255,255,255,.25);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 0 8px;
+  margin-bottom: 4px;
+}
+
+.hub-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,.55);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  padding: 7px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s, color 0.12s;
+  margin-bottom: 1px;
+}
+
+.hub-nav-item:hover {
+  background: rgba(255,255,255,.07);
+  color: rgba(255,255,255,.85);
+}
+
+.hub-nav-active {
+  background: rgba(255,255,255,.1) !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+.hub-nav-icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.hub-nav-active .hub-nav-icon { opacity: 1; }
+
+/* ── Bottom / User ─────────────────────────────── */
+.hub-sidebar-bottom {
+  padding: 10px;
+  border-top: 1px solid rgba(255,255,255,.06);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.hub-user-card { position: relative; }
+
+.hub-user-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.hub-user-row:hover { background: rgba(255,255,255,.07); }
+
+.hub-user-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1a6bff, #0097b2);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hub-user-info {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.hub-user-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255,255,255,.85);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hub-user-role {
+  font-size: 10px;
+  color: rgba(255,255,255,.35);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hub-user-chevron {
+  color: rgba(255,255,255,.3);
+  flex-shrink: 0;
+}
+
+.hub-user-menu {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: #1e1f2a;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 10px;
+  padding: 6px;
+  box-shadow: 0 -8px 24px rgba(0,0,0,.4);
+  z-index: 50;
+}
+
+.hub-user-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,.7);
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  padding: 8px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s, color 0.12s;
+}
+
+.hub-user-menu-item:hover { background: rgba(255,255,255,.08); color: white; }
+
+.hub-user-menu-logout { color: #f87171; }
+.hub-user-menu-logout:hover { background: rgba(248,113,113,.1); color: #f87171; }
+
+.hub-user-menu-divider {
+  height: 1px;
+  background: rgba(255,255,255,.07);
+  margin: 4px 0;
+}
+
+/* ── Main content ──────────────────────────────── */
+.hub-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #13141c;
+}

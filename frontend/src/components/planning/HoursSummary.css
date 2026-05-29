@@ -1,0 +1,62 @@
+.hours-summary {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.hours-card {
+  flex: 1;
+  background: #1c1d28;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+
+.hours-card--blue {
+  background: rgba(26,107,255,.12);
+  border-color: rgba(26,107,255,.25);
+}
+
+.hours-label {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: rgba(255,255,255,.35);
+}
+
+.hours-value {
+  font-size: 22px;
+  font-weight: 800;
+  color: rgba(255,255,255,.9);
+  line-height: 1;
+}
+
+.hours-card--blue .hours-value {
+  color: #60a5fa;
+}
+
+.hours-progress-bar {
+  height: 4px;
+  background: rgba(26,107,255,.2);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.hours-progress-fill {
+  height: 100%;
+  background: #1a6bff;
+  border-radius: 2px;
+  transition: width .3s ease;
+}
+
+.hours-progress-label {
+  font-size: 9px;
+  color: rgba(255,255,255,.4);
+  font-weight: 500;
+}

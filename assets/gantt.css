@@ -1,0 +1,82 @@
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+/* ── Tree rows ─────────────────────────────────── */
+.tree-row { transition: background .1s; }
+.tree-row:hover { background: #F0F4FF !important; }
+
+/* ── Gantt bars ────────────────────────────────── */
+.g-bar {
+    position: absolute;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: filter .15s, transform .1s, box-shadow .15s;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+.g-bar:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px) scaleY(1.04);
+    box-shadow: 0 6px 18px rgba(0,0,0,.22) !important;
+    z-index: 10;
+}
+
+/* Tooltip handled by JS (scroll_sync.js) for position:fixed support */
+
+/* ── Toggle buttons ────────────────────────────── */
+.toggle-btn {
+    background: none !important;
+    border: none !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    color: #6B7280;
+    font-size: 14px;
+    line-height: 1;
+    width: 20px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color .15s, transform .1s;
+}
+.toggle-btn:hover { color: #4F7FFF !important; transform: scale(1.2); }
+
+/* ── Scrollbar ─────────────────────────────────── */
+#gantt-body::-webkit-scrollbar { width: 6px; height: 6px; }
+#gantt-body::-webkit-scrollbar-track { background: transparent; }
+#gantt-body::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 3px; }
+#tree-body::-webkit-scrollbar { display: none; }
+
+/* ── Panel resizer ─────────────────────────────────────────── */
+#panel-resizer {
+    width: 14px !important;
+    background: #E8ECF2;
+    transition: background .15s;
+    cursor: col-resize !important;
+    position: relative;
+    flex-shrink: 0;
+}
+#panel-resizer::after {
+    content: '⠿';          /* braille dots — grip visual */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 18px;
+    line-height: 1;
+    color: #B0B8C8;
+    transition: color .15s;
+    user-select: none;
+    pointer-events: none;
+    letter-spacing: -2px;
+}
+#panel-resizer:hover,
+#panel-resizer.dragging {
+    background: #D1D8FF !important;
+}
+#panel-resizer:hover::after,
+#panel-resizer.dragging::after {
+    color: #6366F1;
+}

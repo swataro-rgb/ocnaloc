@@ -1,0 +1,373 @@
+/* ── Overlay ─────────────────────────────────────────────────── */
+.rel-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+  backdrop-filter: blur(4px);
+}
+
+/* ── Box ─────────────────────────────────────────────────────── */
+.rel-box {
+  background: #16172b;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 16px;
+  width: 900px;
+  max-width: 97vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 80px rgba(0,0,0,.7);
+  overflow: hidden;
+}
+
+/* ── Header ──────────────────────────────────────────────────── */
+.rel-header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 14px 0;
+}
+.rel-close {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,.35);
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.rel-close:hover { color: rgba(255,255,255,.8); background: rgba(255,255,255,.08); }
+
+/* ── Scrollable content ──────────────────────────────────────── */
+.rel-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 28px 28px;
+}
+
+/* ── Brand / Logo ────────────────────────────────────────────── */
+.rel-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0 18px;
+  border-bottom: 2px solid rgba(99,102,241,.3);
+  margin-bottom: 22px;
+}
+.rel-logo {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+}
+.rel-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.rel-brand-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: white;
+  letter-spacing: -0.3px;
+}
+.rel-brand-sub {
+  font-size: 12px;
+  color: rgba(255,255,255,.4);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+/* ── Filters ─────────────────────────────────────────────────── */
+.rel-filters { margin-bottom: 20px; }
+.rel-filter-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.rel-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.rel-filter-field label {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255,255,255,.4);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.rel-date-input {
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 8px;
+  color: rgba(255,255,255,.85);
+  font-size: 13px;
+  font-family: inherit;
+  padding: 8px 12px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color .15s;
+}
+.rel-date-input:focus { border-color: rgba(99,102,241,.5); }
+
+.rel-btn-generate {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #4f46e5;
+  border: 1px solid #6366f1;
+  border-radius: 8px;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: background .12s;
+}
+.rel-btn-generate:hover:not(:disabled) { background: #5b52f5; }
+.rel-btn-generate:disabled { opacity: 0.5; cursor: default; }
+
+.rel-btn-print {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 8px;
+  color: rgba(255,255,255,.7);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all .12s;
+}
+.rel-btn-print:hover { background: rgba(255,255,255,.12); color: white; }
+
+.rel-error {
+  margin-top: 10px;
+  background: rgba(248,113,113,.1);
+  border: 1px solid rgba(248,113,113,.25);
+  border-radius: 8px;
+  padding: 8px 14px;
+  color: #f87171;
+  font-size: 12px;
+}
+
+/* ── Period line (print only) ────────────────────────────────── */
+.rel-period {
+  font-size: 13px;
+  color: rgba(255,255,255,.5);
+  margin-bottom: 16px;
+}
+.rel-period strong { color: rgba(255,255,255,.8); }
+.rel-period-cons { margin-left: 8px; }
+
+/* ── Empty ───────────────────────────────────────────────────── */
+.rel-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 48px 0;
+  color: rgba(255,255,255,.3);
+  font-size: 14px;
+}
+.rel-empty span:first-child { font-size: 32px; opacity: 0.5; }
+
+/* ── Report ──────────────────────────────────────────────────── */
+.rel-report { display: flex; flex-direction: column; gap: 24px; }
+
+/* Client group */
+.rel-client-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.rel-client-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: rgba(99,102,241,.12);
+  border: 1px solid rgba(99,102,241,.25);
+  border-radius: 10px;
+}
+.rel-client-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #a5b4fc;
+}
+.rel-client-total {
+  font-size: 14px;
+  font-weight: 700;
+  color: #818cf8;
+}
+
+/* Project group */
+.rel-project-group { display: flex; flex-direction: column; gap: 6px; }
+.rel-project-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px 6px 24px;
+}
+.rel-project-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255,255,255,.65);
+}
+.rel-project-total {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255,255,255,.5);
+}
+
+/* Table */
+.rel-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.rel-table thead tr {
+  background: rgba(255,255,255,.05);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.rel-table th {
+  padding: 8px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255,255,255,.35);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  text-align: left;
+}
+.rel-th-num { text-align: right; }
+
+.rel-table tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,.04);
+  transition: background .08s;
+}
+.rel-table tbody tr:hover { background: rgba(255,255,255,.03); }
+.rel-table tbody tr:nth-child(even) { background: rgba(255,255,255,.02); }
+.rel-row--done td { opacity: 0.7; }
+
+.rel-table td {
+  padding: 7px 10px;
+  color: rgba(255,255,255,.75);
+  vertical-align: middle;
+}
+.rel-td-date  { white-space: nowrap; color: rgba(255,255,255,.5); }
+.rel-td-time  { white-space: nowrap; font-family: monospace; font-size: 12px; }
+.rel-td-num   { text-align: right; font-weight: 700; color: #60a5fa; white-space: nowrap; }
+.rel-td-task  { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rel-td-status { white-space: nowrap; }
+
+/* Subtotal row */
+.rel-proj-subtotal td {
+  background: rgba(255,255,255,.04);
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding: 6px 10px;
+}
+.rel-subtotal-label {
+  color: rgba(255,255,255,.45);
+  font-size: 11px;
+  font-weight: 600;
+  font-style: italic;
+}
+.rel-subtotal-val {
+  font-weight: 700;
+  color: #93c5fd;
+  text-align: right;
+}
+
+/* Badges */
+.rel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 600;
+}
+.rel-badge--done {
+  background: rgba(107,114,128,.2);
+  color: #9ca3af;
+}
+.rel-badge--open {
+  background: rgba(59,130,246,.12);
+  color: #60a5fa;
+}
+
+/* Grand total */
+.rel-grand-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, rgba(79,70,229,.2), rgba(99,102,241,.1));
+  border: 1px solid rgba(99,102,241,.3);
+  border-radius: 12px;
+  margin-top: 8px;
+}
+.rel-grand-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(255,255,255,.8);
+}
+.rel-grand-value {
+  font-size: 24px;
+  font-weight: 800;
+  color: #818cf8;
+}
+
+/* ── Spinner ─────────────────────────────────────────────────── */
+@keyframes rel-spin { to { transform: rotate(360deg); } }
+.rel-spinner {
+  display: inline-block;
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,.25);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: rel-spin .7s linear infinite;
+}
+
+/* ── Print ───────────────────────────────────────────────────── */
+@media print {
+  body * { visibility: hidden; }
+  .rel-content, .rel-content * { visibility: visible; }
+  .rel-content {
+    position: fixed;
+    inset: 0;
+    background: white;
+    color: black;
+    padding: 24px;
+    overflow: visible;
+  }
+  .no-print, .no-print-close { display: none !important; }
+  .print-only { display: block !important; }
+  .rel-brand { border-bottom: 2px solid #6366f1; }
+  .rel-brand-title { color: black; }
+  .rel-brand-sub { color: #666; }
+  .rel-client-header { background: #eef2ff; border: 1px solid #c7d2fe; }
+  .rel-client-name { color: #4338ca; }
+  .rel-client-total { color: #4338ca; }
+  .rel-table th { color: #666; }
+  .rel-table td { color: black; }
+  .rel-td-num { color: #1d4ed8; }
+  .rel-grand-total { background: #eef2ff; border: 1px solid #c7d2fe; }
+  .rel-grand-label { color: black; }
+  .rel-grand-value { color: #4338ca; }
+  .rel-badge--done { background: #f3f4f6; color: #6b7280; }
+  .rel-badge--open { background: #dbeafe; color: #1d4ed8; }
+}
+
+.print-only { display: none; }

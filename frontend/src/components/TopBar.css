@@ -1,0 +1,233 @@
+.topbar {
+  height: 56px;
+  background: linear-gradient(90deg, #0B2447 0%, #0D3060 100%);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 16px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,.3);
+  position: relative;
+  z-index: 100;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.topbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.topbar-logo-img {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+}
+
+.topbar-brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.topbar-brand-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 1px;
+  text-transform: lowercase;
+}
+.topbar-brand-sub {
+  font-size: 7px;
+  font-weight: 600;
+  color: rgba(255,255,255,.55);
+  letter-spacing: 2px;
+  margin-top: 2px;
+}
+
+.topbar-divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(255,255,255,.2);
+  flex-shrink: 0;
+}
+
+.topbar-tabs {
+  display: flex;
+  gap: 2px;
+}
+
+.topbar-tab {
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,.6);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 6px;
+  transition: background .15s, color .15s;
+  white-space: nowrap;
+}
+.topbar-tab:hover { background: rgba(255,255,255,.1); color: white; }
+.topbar-tab.active {
+  background: rgba(255,255,255,.15);
+  color: white;
+  font-weight: 600;
+  border-bottom: 2px solid #4F7FFF;
+  border-radius: 6px 6px 0 0;
+}
+
+.topbar-center {
+  flex: 1;
+  text-align: center;
+  pointer-events: none;
+}
+.topbar-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: white;
+  letter-spacing: 0.2px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.topbar-icon-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,.7);
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: background .15s, color .15s;
+}
+.topbar-icon-btn:hover { background: rgba(255,255,255,.12); color: white; }
+
+.topbar-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: #EF4444;
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  min-width: 14px;
+  height: 14px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+}
+
+.topbar-admin-badge {
+  font-size: 10px;
+  font-weight: 700;
+  background: rgba(79,127,255,.25);
+  color: #93c5fd;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(79,127,255,.4);
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.topbar-user {
+  position: relative;
+}
+
+.topbar-user-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: background .15s;
+  cursor: pointer;
+}
+.topbar-user-inner:hover { background: rgba(255,255,255,.1); }
+
+.topbar-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #E8ECF2;
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+  min-width: 180px;
+  padding: 6px;
+  z-index: 200;
+}
+
+.topbar-dd-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  font-family: inherit;
+  border-radius: 7px;
+  cursor: pointer;
+  text-align: left;
+  transition: background .12s;
+}
+
+.topbar-dd-item:hover { background: #F3F4F6; }
+.topbar-dd-logout { color: #DC2626; }
+.topbar-dd-logout:hover { background: #FEF2F2; }
+
+.topbar-dd-divider {
+  height: 1px;
+  background: #F0F2F7;
+  margin: 4px 0;
+}
+
+.topbar-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#4F7FFF,#8B5CF6);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.topbar-user-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.topbar-user-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+}
+.topbar-user-role {
+  font-size: 10px;
+  color: rgba(255,255,255,.55);
+  margin-top: 2px;
+}

@@ -1,0 +1,289 @@
+.project-legend {
+  background: #1c1d28;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 2px 6px rgba(0,0,0,.2);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 36px;
+  user-select: none;
+}
+
+/* ── Alça de resize ───────────────────── */
+.project-legend-handle {
+  height: 10px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: ns-resize;
+  background: rgba(255,255,255,.04);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  transition: background .12s;
+}
+.project-legend-handle:hover { background: rgba(26,107,255,.12); }
+.project-legend-handle:active { background: rgba(26,107,255,.2); }
+
+.project-legend-handle-grip {
+  display: block;
+  width: 32px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255,255,255,.2);
+  position: relative;
+}
+.project-legend-handle-grip::before,
+.project-legend-handle-grip::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: rgba(255,255,255,.2);
+  border-radius: 1px;
+}
+.project-legend-handle-grip::before { top: -3px; }
+.project-legend-handle-grip::after  { top:  3px; }
+.project-legend-handle:hover .project-legend-handle-grip,
+.project-legend-handle:hover .project-legend-handle-grip::before,
+.project-legend-handle:hover .project-legend-handle-grip::after {
+  background: #1a6bff;
+}
+
+/* ── Conteúdo interno ─────────────────── */
+.project-legend-inner {
+  flex: 1;
+  overflow: hidden;
+  padding: 6px 10px 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Gantt capacity ───────────────────── */
+.gantt-capacity {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  height: 100%;
+}
+
+.gantt-cap-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.gantt-capacity-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255,255,255,.35);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* ── Scroll container ─────────────────── */
+.gantt-scroll {
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: hidden;
+  position: relative;
+  cursor: crosshair;
+}
+
+.gantt-content {
+  position: relative;
+  display: inline-block;
+  min-height: 100%;
+}
+
+/* ── Vertical lines ───────────────────── */
+.gantt-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  pointer-events: none;
+  z-index: 10;
+  transform: translateX(-50%);
+}
+.gantt-line-today {
+  background: rgba(239, 68, 68, 0.7);
+  box-shadow: 0 0 4px rgba(239, 68, 68, 0.4);
+}
+.gantt-line-hover {
+  background: rgba(59, 130, 246, 0.5);
+  width: 1px;
+}
+
+/* ── Week groups ──────────────────────── */
+.gantt-weeks {
+  display: flex;
+  gap: 2px;
+  align-items: flex-start;
+  padding-top: 2px;
+}
+
+.gantt-week {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.gantt-week-header {
+  font-size: 9px;
+  color: rgba(255,255,255,.3);
+  text-align: center;
+  padding: 0 2px;
+}
+
+.gantt-week-days {
+  display: flex;
+  gap: 2px;
+}
+
+.gantt-day-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.gantt-day-date {
+  font-size: 8px;
+  font-weight: 600;
+  color: rgba(255,255,255,.4);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.gantt-day {
+  width: 26px;
+  height: 28px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: filter .12s, transform .1s;
+  border: 1px solid rgba(255,255,255,.06);
+  gap: 1px;
+  flex-shrink: 0;
+  position: relative;
+}
+.gantt-day:hover { filter: brightness(1.3); transform: scaleY(1.06); }
+.gantt-day-today { outline: 2px solid rgba(239, 68, 68, 0.5); outline-offset: 1px; }
+
+.gantt-day-hours {
+  font-size: 8px;
+  font-weight: 700;
+  color: rgba(255,255,255,.95);
+  line-height: 1;
+}
+
+/* ── Legend row ───────────────────────── */
+.gantt-legend-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+
+.gantt-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 9px;
+  color: rgba(255,255,255,.4);
+  white-space: nowrap;
+}
+
+.gantt-legend-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ── Week separator ───────────────────── */
+.gantt-week {
+  border-right: 2px solid rgba(59, 130, 246, 0.40);
+  padding-right: 4px;
+  margin-right: 2px;
+}
+.gantt-week:last-child {
+  border-right: none;
+  padding-right: 0;
+  margin-right: 0;
+}
+
+/* ── Weekend cells ────────────────────── */
+.gantt-day-date.weekend {
+  color: rgba(255,255,255,.18);
+}
+
+.gantt-day-weekend {
+  cursor: default;
+  opacity: 0.6;
+}
+.gantt-day-weekend:hover {
+  filter: none;
+  transform: none;
+}
+
+/* ── Custom tooltip ───────────────────── */
+.gantt-day-tooltip {
+  position: fixed;
+  transform: translate(-50%, -100%);
+  background: #1a1b26;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-width: 160px;
+  max-width: 240px;
+  z-index: 9999;
+  pointer-events: none;
+  box-shadow: 0 4px 16px rgba(0,0,0,.5);
+}
+
+.gantt-tooltip-total {
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255,255,255,.9);
+  margin-bottom: 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.gantt-tooltip-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.gantt-tooltip-name {
+  font-size: 10px;
+  color: rgba(255,255,255,.55);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gantt-tooltip-hrs {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255,255,255,.75);
+  flex-shrink: 0;
+}

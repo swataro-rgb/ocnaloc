@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+.Python
+*.egg-info/
+
+# Node / Vite
+node_modules/
+frontend/dist/
+.npm/
+.eslintcache
+
+# Banco de dados local — não enviar para o repositório
+planning.db
+planning.db-journal
+*.sqlite
+*.sqlite3
+
+# IDE / Sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs e temp
+*.log
+.cache/
+.parcel-cache/
+
+# Variáveis de ambiente
+.env
+.env.local
+.env.*.local
+
+# Build do Render local
+.render/

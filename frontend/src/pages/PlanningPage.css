@@ -1,0 +1,83 @@
+.planning-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #13141c;
+  min-height: 0;
+}
+
+.planning-body {
+  flex: 1;
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.planning-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+  gap: 8px;
+}
+
+.planning-sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.planning-api-error {
+  background: rgba(220,38,38,.12);
+  border: 1px solid rgba(220,38,38,.3);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #f87171;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.planning-api-success {
+  background: rgba(16,185,129,.12);
+  border-color: rgba(16,185,129,.3);
+  color: #34d399;
+}
+.planning-api-success button { color: #34d399 !important; }
+.planning-api-error button {
+  background: none;
+  border: none;
+  font-size: 16px;
+  color: #f87171;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 2px;
+  flex-shrink: 0;
+}
+
+/* ── Modo Visualizar (read-only) ─── */
+.planning-readonly-banner {
+  background: linear-gradient(90deg, rgba(251,191,36,.18), rgba(251,191,36,.08));
+  border-bottom: 1px solid rgba(251,191,36,.3);
+  color: #fbbf24;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 16px;
+  text-align: center;
+  letter-spacing: 0.2px;
+  flex-shrink: 0;
+}
+
+.planning-page--readonly .cal-activity {
+  cursor: default !important;
+}

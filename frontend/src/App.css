@@ -1,0 +1,74 @@
+/* ── Loading screen ────────────────────────────── */
+.app-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 100vh;
+  background: #0d0e14;
+  color: rgba(255,255,255,.5);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+}
+
+.app-loading-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1a6bff;
+  animation: dot-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes dot-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* ── App frame (Gantt iframe) ──────────────────── */
+.hub-app-frame {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* ── Scrollable wrapper for page content ───────── */
+.hub-app-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #13141c;
+}
+
+/* ── Access denied ──────────────────────────────── */
+.hub-access-denied {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  color: rgba(255,255,255,.3);
+}
+
+/* ── Legacy (kept for compatibility) ───────────── */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-content {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.gantt-frame {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
